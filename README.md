@@ -1,134 +1,79 @@
-# Om Maurya Portfolio
+# Om Maurya — Developer Portfolio
 
-A premium, fully animated Next.js portfolio website with 3D effects, Firebase dynamic content, and a protected admin upload route.
+A personal developer portfolio built with Next.js, TypeScript and React. It combines project presentation, animated UI elements, a 3D visual layer, Firebase-backed content and a contact workflow.
 
-## 🚀 Tech Stack
+**Live portfolio:** https://om-portfolio-lemon.vercel.app  
+**Repository:** https://github.com/ommaurya2580-beep/om-portfolio
 
-- **Next.js 15** (App Router, TypeScript)
-- **Tailwind CSS** – Custom neon dark theme
-- **Framer Motion** – Scroll & entrance animations
-- **GSAP + ScrollTrigger** – Advanced scroll animations
-- **React Three Fiber** – 3D hero background
-- **Firebase** (Firestore + Storage) – Dynamic projects & APK downloads
-- **EmailJS** – Contact form
-- **Lenis** – Smooth scroll
-- **next-themes** – Dark/Light toggle
+## Technology Stack
+- Next.js 16.1.6
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Three.js and React Three Fiber
+- React Three Drei
+- GSAP and Framer Motion
+- Lenis
+- Firebase client SDK and Firebase Admin SDK
+- EmailJS
+- next-themes
 
-## 📁 Project Structure
+Versions are based on the dependencies declared in the current `package.json`.
 
-```
+## Features and Structure
+The repository includes:
+- Next.js App Router application.
+- Reusable page sections and UI components.
+- Three.js / React Three Fiber components for 3D visuals.
+- Firebase initialisation and Firestore helper modules.
+- Theme support and animation libraries.
+- EmailJS-based contact integration.
+- Admin upload-related routes/components.
+
+Review server-side authentication and authorisation before exposing administrative functionality publicly.
+
+## Project Structure
+```text
 om-portfolio/
-├── app/
-│   ├── layout.tsx          # Root layout with providers
-│   ├── page.tsx            # Main page (all sections)
-│   ├── globals.css         # Neon theme CSS
-│   ├── admin-upload/       # Protected admin upload page
-│   └── api/admin/upload/   # Server-side key validation API
-├── components/
-│   ├── sections/           # All page sections
-│   ├── three/              # React Three Fiber components
-│   ├── ui/                 # Reusable UI components
-│   └── providers/          # Context providers
-├── lib/
-│   ├── firebase.ts         # Firebase initialization
-│   └── firestore.ts        # Firestore helper functions
-└── scripts/
-    └── seedFirestore.ts    # Seed data for Firestore
+├── app/                 # Next.js routes and layouts
+├── components/          # Page sections, UI and 3D components
+├── lib/                 # Firebase and Firestore helpers
+├── scripts/             # Project utility scripts
+├── firestore.rules      # Firestore access rules
+├── next.config.ts
+├── package.json
+└── README.md
 ```
 
-## ⚙️ Setup
-
-### 1. Clone & Install
-
+## Getting Started
 ```bash
+git clone https://github.com/ommaurya2580-beep/om-portfolio.git
 cd om-portfolio
 npm install
-```
-
-### 2. Configure Environment Variables
-
-Copy `.env.example` to `.env.local` and fill in your values:
-
-```bash
-cp .env.example .env.local
-```
-
-Required variables:
-
-| Variable | Description |
-|----------|-------------|
-| `NEXT_PUBLIC_FIREBASE_API_KEY` | Firebase API key |
-| `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN` | Firebase auth domain |
-| `NEXT_PUBLIC_FIREBASE_PROJECT_ID` | Firebase project ID |
-| `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET` | Firebase storage bucket |
-| `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID` | Firebase sender ID |
-| `NEXT_PUBLIC_FIREBASE_APP_ID` | Firebase app ID |
-| `NEXT_PUBLIC_EMAILJS_SERVICE_ID` | EmailJS service ID |
-| `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID` | EmailJS template ID |
-| `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` | EmailJS public key |
-| `ADMIN_SECRET_KEY` | Secret key for `/admin-upload` |
-
-### 3. Firebase Setup
-
-1. Go to [Firebase Console](https://console.firebase.google.com)
-2. Create a new project
-3. Enable **Firestore Database** (start in test mode)
-4. Enable **Storage**
-5. Copy your config values to `.env.local`
-
-#### Firestore Collections
-
-Create these collections:
-- `projects` – Portfolio projects
-- `apps` – APK downloads
-
-#### Seed Initial Data
-
-Run the seed script to see the data format:
-```bash
-npx ts-node scripts/seedFirestore.ts
-```
-Then manually add the documents via Firebase Console, or use the admin upload page.
-
-### 4. EmailJS Setup
-
-1. Go to [EmailJS](https://www.emailjs.com)
-2. Create a service (Gmail recommended)
-3. Create a template with variables: `from_name`, `from_email`, `message`, `to_name`
-4. Copy Service ID, Template ID, and Public Key to `.env.local`
-
-### 5. Run Development Server
-
-```bash
 npm run dev
 ```
+Open the local URL printed by Next.js (usually `http://localhost:3000`).
 
-Open [http://localhost:3000](http://localhost:3000)
+## Production Build
+```bash
+npm run build
+npm run start
+```
 
-## 🔐 Admin Upload
+## Environment and Security
+- Create a local `.env.local` file with the variable names expected by the application.
+- Never commit real environment files, service-account credentials or admin secrets.
+- Keep Firebase Admin SDK credentials server-side only.
+- Review Firestore rules before changing public read/write access.
+- Protect admin routes with server-side authorisation; hiding a UI route is not access control.
+- Rotate any credential that has previously been committed.
 
-Navigate to `/admin-upload` to upload APK files. You'll need the `ADMIN_SECRET_KEY` from your `.env.local`.
+## Future Improvements
+- [ ] Add screenshots of the current portfolio.
+- [ ] Document environment variable names in a safe `.env.example`.
+- [ ] Add tests for admin upload authorisation and content loading.
+- [ ] Document deployment and Firebase setup.
+- [ ] Add accessibility and performance notes.
 
-The admin key is validated server-side via `/api/admin/upload`.
-
-## 🚀 Deploy to Vercel
-
-1. Push to GitHub
-2. Import to [Vercel](https://vercel.com)
-3. Add all environment variables in Vercel dashboard
-4. Deploy!
-
-## 📝 Customization
-
-- **Personal info**: Edit `components/sections/Hero.tsx`, `About.tsx`
-- **Skills**: Edit `components/sections/Skills.tsx`
-- **Projects**: Add to Firestore `projects` collection
-- **Certifications**: Edit `components/sections/Certifications.tsx`
-- **Hackathons**: Edit `components/sections/Hackathons.tsx`
-- **Colors**: Edit `app/globals.css` CSS variables
-
----
-
-Built with ❤️ by Om Maurya
-
-deploy update
+## Author
+**Om Maurya** · [GitHub](https://github.com/ommaurya2580-beep) · [LinkedIn](https://linkedin.com/in/om-maurya-dev)
